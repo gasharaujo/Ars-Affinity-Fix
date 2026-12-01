@@ -1,18 +1,18 @@
 param(
     [switch]$Install,
-    [string]$InstanceDir = 'C:\Users\pichau\curseforge\minecraft\Instances\aruboku'
+    [string]$InstanceDir = 'C:\Users\pichau\curseforge\minecraft\Instances\21'
 )
 
 $ErrorActionPreference = 'Stop'
 
-$modVersion = '1.0.0'
+$modVersion = '1.1.0'
 $jarName = "ars-affinity-fix-$modVersion.jar"
 $projectDir = (Resolve-Path $PSScriptRoot).Path
 $sourceRoot = (Resolve-Path (Join-Path $projectDir 'src')).Path
 $instanceDir = (Resolve-Path -LiteralPath $InstanceDir).Path
 $minecraftDir = Split-Path (Split-Path $instanceDir -Parent) -Parent
 $installDir = Join-Path $minecraftDir 'Install'
-$archiveDir = (Resolve-Path (Join-Path $projectDir '..\..\builds')).Path
+$archiveDir = [IO.Path]::GetFullPath((Join-Path $projectDir '..\..\builds'))
 
 $javac = (Get-Command javac.exe -ErrorAction Stop).Source
 $jarTool = (Get-Command jar.exe -ErrorAction Stop).Source
@@ -26,7 +26,8 @@ $asmJar = Join-Path $installDir 'libraries\org\ow2\asm\asm\9.7.1\asm-9.7.1.jar'
 $asmTreeJar = Join-Path $installDir 'libraries\org\ow2\asm\asm-tree\9.7.1\asm-tree-9.7.1.jar'
 $slf4jJar = Join-Path $installDir 'libraries\org\slf4j\slf4j-api\2.0.9\slf4j-api-2.0.9.jar'
 $arsAffinityJar = Join-Path $instanceDir 'mods\ars_affinity-1.21.1-1.1.1.jar'
-$arsNouveauJar = Join-Path $instanceDir 'mods\ars_nouveau-1.21.1-5.13.0.jar'
+if (-not (Test-Path -LiteralPath $arsAffinityJar)) { $arsAffinityJar += '.disabled' }
+$arsNouveauJar = Join-Path $instanceDir 'mods\ars_nouveau-1.21.1-5.14.0.jar'
 
 $requiredFiles = @(
     $javac,
@@ -111,6 +112,7 @@ if ($LASTEXITCODE -ne 0) {
     throw "A criação do JAR falhou com o código $LASTEXITCODE."
 }
 
+New-Item -ItemType Directory -Force -Path $archiveDir | Out-Null
 $archivedJar = Join-Path $archiveDir $jarName
 Copy-Item -LiteralPath $jarPath -Destination $archivedJar -Force
 Write-Output "Versão arquivada: $archivedJar"

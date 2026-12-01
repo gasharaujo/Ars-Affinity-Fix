@@ -1,7 +1,7 @@
 # Ars Affinity Fix
 
 Addon de compatibilidade para Minecraft 1.21.1, NeoForge 21.1.248,
-Ars Affinity 1.1.1 e Ars Nouveau 5.13.0.
+Ars Affinity 1.1.1 e Ars Nouveau 5.14.0.
 
 ## Correções
 
