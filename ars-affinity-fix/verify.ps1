@@ -1,5 +1,5 @@
 param(
-    [string]$InstanceDir = 'C:\Users\pichau\curseforge\minecraft\Instances\aruboku'
+    [string]$InstanceDir = 'C:\Users\pichau\curseforge\minecraft\Instances\21'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -8,9 +8,10 @@ $projectDir = (Resolve-Path $PSScriptRoot).Path
 $instanceDir = (Resolve-Path -LiteralPath $InstanceDir).Path
 $minecraftDir = Split-Path (Split-Path $instanceDir -Parent) -Parent
 $installDir = Join-Path $minecraftDir 'Install'
-$fixJar = Join-Path $projectDir 'build\libs\ars-affinity-fix-1.0.0.jar'
+$fixJar = Join-Path $projectDir 'build\libs\ars-affinity-fix-1.1.0.jar'
 $arsAffinityJar = Join-Path $instanceDir 'mods\ars_affinity-1.21.1-1.1.1.jar'
-$arsNouveauJar = Join-Path $instanceDir 'mods\ars_nouveau-1.21.1-5.13.0.jar'
+if (-not (Test-Path -LiteralPath $arsAffinityJar)) { $arsAffinityJar += '.disabled' }
+$arsNouveauJar = Join-Path $instanceDir 'mods\ars_nouveau-1.21.1-5.14.0.jar'
 $mixinJar = Join-Path $installDir 'libraries\net\fabricmc\sponge-mixin\0.15.2+mixin.0.8.7\sponge-mixin-0.15.2+mixin.0.8.7.jar'
 
 foreach ($requiredFile in @($fixJar, $arsAffinityJar, $arsNouveauJar, $mixinJar)) {

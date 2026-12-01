@@ -10,6 +10,6 @@ public final class ArsAffinityFix {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
     public ArsAffinityFix() {
-        LOGGER.info("Ars Affinity Fix 1.0.0 loaded");
+        LOGGER.info("Ars Affinity Fix 1.1.0 loaded");
     }
 }

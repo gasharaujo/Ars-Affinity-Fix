@@ -1,5 +1,5 @@
 param(
-    [string]$InstanceDir = 'C:\Users\pichau\curseforge\minecraft\Instances\aruboku'
+    [string]$InstanceDir = 'C:\Users\pichau\curseforge\minecraft\Instances\21'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -12,7 +12,7 @@ if (-not (Test-Path -LiteralPath $latestLog -PathType Leaf)) {
 
 $log = Get-Content -LiteralPath $latestLog
 $requiredMessages = @(
-    'Ars Affinity Fix 1.0.0 loaded',
+    'Ars Affinity Fix 1.1.0 loaded',
     'Separated Ars Affinity client/server cache enabled'
 )
 
